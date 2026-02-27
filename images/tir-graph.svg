@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" dir="rtl">
+  <!-- Time in Range (TIR) Graph -->
+  <defs>
+    <style>
+      .tir-text { font-family: 'Cairo', Arial, sans-serif; font-weight: 600; }
+      .axis-text { font-family: 'Cairo', Arial, sans-serif; font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="300" fill="#f8fafc"/>
+  
+  <!-- Title -->
+  <text x="300" y="25" text-anchor="middle" class="tir-text" font-size="20" fill="#1e293b">
+    📊 Time in Range (TIR) - الوقت في النطاق المستهدف
+  </text>
+  
+  <!-- Target Range Zone (70-180 mg/dL) - Green -->
+  <rect x="50" y="100" width="500" height="100" fill="#10b981" opacity="0.2"/>
+  <line x1="50" y1="100" x2="550" y2="100" stroke="#10b981" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="50" y1="200" x2="550" y2="200" stroke="#10b981" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <!-- High Zone (>180) - Red -->
+  <rect x="50" y="50" width="500" height="50" fill="#ef4444" opacity="0.1"/>
+  <line x1="50" y1="100" x2="550" y2="100" stroke="#ef4444" stroke-width="1"/>
+  
+  <!-- Low Zone (<70) - Yellow -->
+  <rect x="50" y="200" width="500" height="50" fill="#f59e0b" opacity="0.1"/>
+  <line x1="50" y1="200" x2="550" y2="200" stroke="#f59e0b" stroke-width="1"/>
+  
+  <!-- Glucose curve -->
+  <path d="M 50,150 Q 100,120 150,110 T 250,140 T 350,130 T 450,160 T 550,150" 
+        fill="none" stroke="#2563eb" stroke-width="3" opacity="0.8"/>
+  
+  <!-- Y-axis labels -->
+  <text x="35" y="55" text-anchor="end" class="axis-text" font-weight="600" fill="#ef4444">250</text>
+  <text x="35" y="105" text-anchor="end" class="axis-text" font-weight="700" fill="#10b981">180</text>
+  <text x="35" y="155" text-anchor="end" class="axis-text" font-weight="600">125</text>
+  <text x="35" y="205" text-anchor="end" class="axis-text" font-weight="700" fill="#f59e0b">70</text>
+  <text x="35" y="255" text-anchor="end" class="axis-text" font-weight="600">40</text>
+  
+  <!-- X-axis (Time) -->
+  <line x1="50" y1="250" x2="550" y2="250" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="270" text-anchor="middle" class="axis-text">12 ص</text>
+  <text x="180" y="270" text-anchor="middle" class="axis-text">6 ص</text>
+  <text x="280" y="270" text-anchor="middle" class="axis-text">12 ظ</text>
+  <text x="380" y="270" text-anchor="middle" class="axis-text">6 م</text>
+  <text x="480" y="270" text-anchor="middle" class="axis-text">12 ص</text>
+  
+  <!-- Legend boxes -->
+  <g transform="translate(50, 280)">
+    <rect x="0" y="0" width="15" height="10" fill="#ef4444" opacity="0.3"/>
+    <text x="20" y="9" class="axis-text" font-size="10">فوق النطاق (&gt;180)</text>
+    
+    <rect x="140" y="0" width="15" height="10" fill="#10b981" opacity="0.3"/>
+    <text x="160" y="9" class="axis-text" font-size="10" font-weight="600">في النطاق (70-180) ✓</text>
+    
+    <rect x="300" y="0" width="15" height="10" fill="#f59e0b" opacity="0.3"/>
+    <text x="320" y="9" class="axis-text" font-size="10">تحت النطاق (&lt;70)</text>
+  </g>
+  
+  <!-- Target goal -->
+  <text x="300" y="290" text-anchor="middle" class="tir-text" font-size="12" fill="#10b981">
+    🎯 الهدف: أكثر من 70% من الوقت في النطاق الأخضر
+  </text>
+</svg>

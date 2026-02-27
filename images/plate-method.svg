@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" dir="rtl">
+  <!-- Healthy Plate Method Illustration -->
+  <defs>
+    <style>
+      .plate-text { font-family: 'Cairo', Arial, sans-serif; font-weight: 600; }
+      .label-text { font-family: 'Cairo', Arial, sans-serif; font-size: 14px; fill: #1e293b; }
+    </style>
+  </defs>
+  
+  <!-- Plate circle -->
+  <circle cx="200" cy="200" r="150" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
+  
+  <!-- Non-starchy vegetables (50%) - Green -->
+  <path d="M 200 200 L 200 50 A 150 150 0 0 1 329.9 275 Z" fill="#10b981" opacity="0.8"/>
+  <text x="250" y="140" class="plate-text" fill="white" font-size="16">50%</text>
+  <text x="235" y="160" class="plate-text" fill="white" font-size="13">خضروات</text>
+  
+  <!-- Protein (25%) - Red/Orange -->
+  <path d="M 200 200 L 329.9 275 A 150 150 0 0 1 70.1 275 Z" fill="#f59e0b" opacity="0.8"/>
+  <text x="200" y="280" class="plate-text" fill="white" font-size="16">25%</text>
+  <text x="185" y="300" class="plate-text" fill="white" font-size="13">بروتين</text>
+  
+  <!-- Carbohydrates (25%) - Blue -->
+  <path d="M 200 200 L 70.1 275 A 150 150 0 0 1 200 50 Z" fill="#3b82f6" opacity="0.8"/>
+  <text x="110" y="140" class="plate-text" fill="white" font-size="16">25%</text>
+  <text x="85" y="160" class="plate-text" fill="white" font-size="13">كربوهيدرات</text>
+  
+  <!-- Title -->
+  <text x="200" y="25" text-anchor="middle" class="label-text" font-size="18" font-weight="700" fill="#2563eb">طريقة الطبق الصحي</text>
+  
+  <!-- Legend -->
+  <g transform="translate(20, 370)">
+    <circle cx="5" cy="0" r="5" fill="#10b981"/>
+    <text x="15" y="4" class="label-text" font-size="12">خضروات غير نشوية</text>
+    
+    <circle cx="110" cy="0" r="5" fill="#f59e0b"/>
+    <text x="120" y="4" class="label-text" font-size="12">بروتين صحي</text>
+    
+    <circle cx="220" cy="0" r="5" fill="#3b82f6"/>
+    <text x="230" y="4" class="label-text" font-size="12">كربوهيدرات معقدة</text>
+  </g>
+</svg>

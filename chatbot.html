@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد التغذية الذكي - AI Nutrition Chatbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            max-height: 700px;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .bot-avatar {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .header-text h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background: #f8fafc;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .suggestions-wrapper {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .toggle-suggestions-btn {
+            width: 100%;
+            background: #f8fafc;
+            border: none;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2563eb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .toggle-suggestions-btn:hover {
+            background: #eff6ff;
+        }
+
+        .toggle-suggestions-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-suggestions-btn.collapsed i {
+            transform: rotate(180deg);
+        }
+
+        .suggestions {
+            padding: 15px 25px;
+            background: white;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            max-height: 500px;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .suggestions.hidden {
+            max-height: 0;
+            padding: 0 25px;
+            overflow: hidden;
+        }
+
+        .suggestion-btn {
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            color: #475569;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .suggestion-btn:hover {
+            background: #dbeafe;
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            width: fit-content;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .chat-input-area {
+            padding: 20px 25px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .badge.allowed { background: #dcfce7; color: #166534; }
+        .badge.limited { background: #fef3c7; color: #92400e; }
+        .badge.avoid { background: #fee2e2; color: #991b1b; }
+
+        .chat-footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .chat-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .chat-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+            .message-content {
+                max-width: 80%;
+            }
+            .suggestions {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <button class="back-btn" onclick="window.location.href='start.html'" title="العودة للصفحة الرئيسية">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="bot-avatar">🤖</div>
+            <div class="header-text">
+                <h1>مساعد التغذية الذكي</h1>
+                <p><span class="status-indicator"></span> جاهز للإجابة على أسئلتك</p>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be added here -->
+        </div>
+
+        <div class="suggestions-wrapper">
+            <button class="toggle-suggestions-btn" id="toggleSuggestionsBtn" onclick="toggleSuggestions()">
+                <i class="fas fa-chevron-up"></i>
+                <span id="toggleSuggestionsText">إخفاء المواضيع المقترحة</span>
+            </button>
+            <div class="suggestions" id="suggestions">
+            <button class="suggestion-btn" onclick="sendSuggestion('سلوكيات لتخفيض السكر')">
+                <i class="fas fa-magic"></i> سلوكيات لتخفيض السكر
+            </button>
+            <button class="suggestion-btn" onclick="sendSuggestion('هل التمر مسموح؟')">
+                <i class="fas fa-seedling"></i> هل التمر مسموح؟
+            </button>
+            <button class="suggestion-btn" onclick="sendSuggestion('نصائح للفطور')">
+                <i class="fas fa-sun"></i> نصائح للفطور
+            </button>
+            <button class="suggestion-btn" onclick="sendSuggestion('كيف أحسب الكربوهيدرات؟')">
+                <i class="fas fa-calculator"></i> حساب الكربوهيدرات
+            </button>
+        </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input 
+                type="text" 
+                class="chat-input" 
+                id="userInput" 
+                placeholder="اكتب سؤالك هنا... مثلاً: هل الموز مسموح؟"
+                autocomplete="off"
+            >
+            <button class="send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+
+        <div class="chat-footer">
+            إعداد: <strong>فني التغذية ثريا الرواس</strong> | 
+            <a href="start.html">العودة للصفحة الرئيسية</a>
+        </div>
+    </div>
+
+    <script>
+        // Knowledge Base
+        const knowledgeBase = {
+            // Greetings
+            greetings: {
+                keywords: ['مرحبا', 'سلام', 'هلا', 'صباح', 'مساء', 'أهلا'],
+                responses: [
+                    'مرحباً بك! 👋 أنا مساعد التغذية الذكي لمرضى السكري. كيف يمكنني مساعدتك اليوم؟',
+                    'أهلاً وسهلاً! 😊 اسألني عن أي طعام أو وجبة وسأساعدك!',
+                    'السلام عليكم! 🩺 أنا هنا للإجابة على جميع أسئلتك حول التغذية الصحية لمرضى السكري.'
+                ]
+            },
+
+            // Dates (تمر)
+            dates: {
+                keywords: ['تمر', 'تمور', 'رطب'],
+                response: '<span class="badge limited">⚠️ محدود الكمية</span>\n\n<strong>التمر:</strong>\n• <strong>الحصة المسموحة:</strong> 3 حبات صغيرة فقط\n• <strong>الكربوهيدرات:</strong> 15 جرام (حصة واحدة)\n• <strong>أفضل وقت:</strong> بعد التمرين أو عند هبوط السكر\n• <strong>تحذير:</strong> لا تأكله على معدة فارغة صباحاً\n\n<strong>💡 نصيحة:</strong> استخدمه كعلاج سريع لانخفاض السكر فقط.'
+            },
+
+            // Rice (أرز)
+            rice: {
+                keywords: ['أرز', 'رز', 'كبسة', 'برياني', 'مندي'],
+                response: '<span class="badge limited">⚠️ محدود جداً</span>\n\n<strong>الأرز:</strong>\n• <strong>الأرز الأبيض:</strong> يرفع السكر بسرعة كبيرة ❌\n• <strong>الأرز البني:</strong> أفضل خيار ✓\n• <strong>الحصة المسموحة:</strong> ⅓ كوب مطبوخ فقط\n• <strong>الطريقة الصحيحة:</strong> املأ نصف الطبق بالسلطة أولاً\n\n<strong>💡 نصيحة:</strong> استبدل جزء من الأرز بالكينوا أو البرغل.'
+            },
+
+            // Bread (خبز)
+            bread: {
+                keywords: ['خبز', 'عيش', 'توست', 'صمون', 'رقاق'],
+                response: '<span class="badge limited">⚠️ اختر بحذر</span>\n\n<strong>الخبز:</strong>\n• <strong>ممنوع:</strong> الخبز الأبيض ❌\n• <strong>مسموح:</strong> خبز القمح الكامل 100% ✓\n• <strong>الحصة:</strong> شريحة واحدة فقط (15g كربوهيدرات)\n• <strong>بديل أفضل:</strong> خبز الشعير أو خبز النخالة\n\n<strong>⚠️ تحذير:</strong> اقرأ المكونات! كلمة "بني" لا تعني صحي.'
+            },
+
+            // Omani Foods (أطعمة عمانية)
+            omaniFoods: {
+                keywords: ['خبز التاوة', 'تاوة', 'براتا', 'برات', 'عرسية', 'مضروبة', 'كوتن', 'عصيدة', 'هريس', 'جريش', 'عماني'],
+                response: '<span class="badge limited">⚠️ أطعمة عمانية - انتبه للحصص</span>\n\n<strong>🇴🇲 الأطعمة العمانية الشائعة:</strong>\n\n<strong>❌ عالية الكربوهيدرات والدهون المشبعة:</strong>\n\n<strong>1️⃣ خبز التاوة:</strong>\n• غني بالدهون المشبعة والكربوهيدرات\n• <strong>الحصة المسموحة:</strong> ربع رغيف فقط (15g كربوهيدرات)\n• أفضل: استبدله بخبز أسمر\n• ⚠️ <strong>تحذير:</strong> يرفع السكر بسرعة\n\n<strong>2️⃣ براتا (Paratha):</strong>\n• مقلي وعالي الدهون\n• <strong>الحصة:</strong> نصف قطعة صغيرة فقط (15g كربوهيدرات)\n• أفضل: تناوله مع بروتين وسلطة\n• ⚠️ تجنبه في الفطور\n\n<strong>✓ أطباق عمانية محدودة الكمية:</strong>\n\n<strong>3️⃣ عرسية / مضروبة / كوتن / عصيدة:</strong>\n• <strong>الحصة:</strong> نصف كوب فقط (15g كربوهيدرات)\n• يحتوي على سكر ودهون\n• ⚠️ تناوله بعد وجبة رئيسية فقط\n\n<strong>4️⃣ هريس / جريش:</strong>\n• <strong>الحصة:</strong> نصف كوب (15g كربوهيدرات)\n• أفضل من الأرز الأبيض\n• يحتوي على ألياف أكثر ✓\n• تناوله مع بروتين وسلطة\n\n<strong>💡 نصيحة عامة:</strong>\nالأطعمة التراثية جميلة لكن احذر الكميات! قسّم طبقك: 50% خضار، 25% بروتين، 25% نشويات.'
+            },
+
+            // Carb Serving System (نظام حصص الكربوهيدرات)
+            carbServingSystem: {
+                keywords: ['حصة كربوهيدرات', 'حصة نشويات', '15 جرام', 'نظام الحصص', 'تبديل النشويات', 'carb exchange'],
+                response: '<strong>📊 نظام حصص الكربوهيدرات (15g لكل حصة)</strong>\n\n<strong>🎯 القاعدة الذهبية:</strong>\n• كل <strong>حصة واحدة = 15 جرام كربوهيدرات</strong>\n• يمكنك تبديل الحصص ببعضها\n\n<strong>🌾 حبوب مكررة (حصة واحدة = 15g):</strong>\n• نصف كوب أرز أبيض مطبوخ\n• خبز عماني واحد صغير\n• خبز لبناني صغير واحد\n• شريحة توست أبيض واحدة\n• نصف خبز برجر\n• نصف كوب عرسية / مضروبة / كوتن / عصيدة\n• كوب واحد حبوب الإفطار (كورن فليكس)\n• نصف كوب معكرونة مطبوخة\n• ربع رغيف خبز التاوة\n• نصف قطعة براتا صغيرة\n\n<strong>🌾 حبوب كاملة (حصة واحدة = 15g) - الخيار الأفضل ✓:</strong>\n• خبز عماني كامل (قمح كامل) واحد\n• شريحة توست أسمر واحدة\n• خبز لبناني أسمر صغير واحد\n• نصف كوب هريس\n• نصف كوب جريش\n• نصف كوب أرز بني مطبوخ\n• 3 أكواب فشار (بدون زبدة)\n• نصف كوب شوفان\n\n<strong>🍎 فواكه (حصة واحدة = 15g):</strong>\n• تفاحة صغيرة واحدة\n• موزة صغيرة واحدة\n• برتقالة متوسطة واحدة\n• 15 حبة عنب\n• 3 حبات تمر صغيرة\n• كوب فراولة\n• كوب بطيخ مقطع\n\n<strong>💡 كيف تستخدم النظام:</strong>\n\n<strong>مثال 1:</strong> وجبة غداء\n• يمكنك اختيار: نصف كوب أرز بني (حصة) + خبز أسمر (حصة) = 2 حصة (30g)\n• <strong>أو</strong>: كوب أرز بني فقط = 2 حصة (30g)\n\n<strong>مثال 2:</strong> وجبة فطور\n• شريحة توست أسمر (حصة) + تفاحة صغيرة (حصة) = 2 حصة (30g)\n\n<strong>⚠️ مهم:</strong>\n• الحبوب الكاملة أفضل من المكررة دائماً\n• وزّع الحصص على 3 وجبات رئيسية\n• لا تجمع كل الحصص في وجبة واحدة!\n\n<strong>📋 الاحتياج اليومي المقترح:</strong>\n• <strong>النساء:</strong> 3-4 حصص لكل وجبة (45-60g)\n• <strong>الرجال:</strong> 4-5 حصص لكل وجبة (60-75g)\n• <strong>سناك:</strong> 1-2 حصة (15-30g)\n\n<strong>🎓 فكر ذكي:</strong>\nبدل ما تحسب كل شيء، فكر بالحصص! كل شيء = 15g، واختر الأصح.'
+            },
+
+            // Fruits (فواكه)
+            fruits: {
+                keywords: ['فواكه', 'فاكهة', 'تفاح', 'موز', 'برتقال', 'عنب', 'بطيخ', 'فراولة', 'كيوي'],
+                response: '<span class="badge limited">⚠️ محدودة</span>\n\n<strong>الفواكه:</strong>\n\n<strong>✓ مسموحة (كميات قليلة):</strong>\n• تفاح أخضر صغير\n• فراولة (½ كوب)\n• كيوي (حبة واحدة)\n• بطيخ (شريحة صغيرة)\n\n<strong>❌ تجنبها:</strong>\n• موز ناضج\n• عنب\n• تين\n• مانجو\n\n<strong>💡 نصيحة:</strong> كُل الفاكهة مع قشرها (ألياف أكثر) وبعد الوجبة الرئيسية.'
+            },
+
+            // Breakfast (فطور)
+            breakfast: {
+                keywords: ['فطور', 'إفطار', 'صباح', 'فطار'],
+                response: '<strong>🌅 فطور صحي لمرضى السكري:</strong>\n\n<strong>✓ خيار 1:</strong>\n• بيضتان مسلوقتان\n• شريحة خبز أسمر\n• خضار (خيار، طماطم)\n• شاي بدون سكر\n\n<strong>✓ خيار 2:</strong>\n• ½ كوب شوفان\n• كوب حليب قليل الدسم\n• ½ كوب توت\n• ملعقة مكسرات\n\n<strong>✓ خيار 3:</strong>\n• جبن قريش\n• نصف خبز شعير\n• سلطة خضراء\n• قهوة عربية\n\n<strong>❌ تجنب:</strong> العصائر، المربى، الخبز الأبيض، الحبوب السكرية'
+            },
+
+            // Lunch (غداء)
+            lunch: {
+                keywords: ['غداء', 'غدا', 'ظهر'],
+                response: '<strong>🍽️ غداء صحي:</strong>\n\n<strong>طريقة الطبق الصحي:</strong>\n• <strong>50%</strong> خضروات (سلطة، مشوي، مطبوخ)\n• <strong>25%</strong> بروتين (دجاج، سمك، لحم قليل الدهن)\n• <strong>25%</strong> كربوهيدرات (أرز بني، خبز أسمر)\n\n<strong>✓ مثال:</strong>\n• صدر دجاج مشوي\n• ⅓ كوب أرز بني\n• سلطة كبيرة\n• خضار مشوي\n\n<strong>💡 نصيحة:</strong> ابدأ بالسلطة، ثم البروتين، وأخيراً الأرز.'
+            },
+
+            // Dinner (عشاء)
+            dinner: {
+                keywords: ['عشاء', 'عشا', 'مساء', 'ليل'],
+                response: '<strong>🌙 عشاء خفيف:</strong>\n\n<strong>القاعدة الذهبية:</strong>\n• عشاء أخف من الغداء\n• قبل النوم بـ 3 ساعات\n• بدون كربوهيدرات كثيرة\n\n<strong>✓ خيارات:</strong>\n• شوربة خضار + قطعة دجاج\n• سلطة تونة + خبز أسمر\n• عجة بيض + خضار\n• زبادي قليل الدسم + خضار\n\n<strong>❌ تجنب:</strong> الوجبات الدسمة، الأرز، المعكرونة، الحلويات'
+            },
+
+            // Snacks (سناك)
+            snacks: {
+                keywords: ['سناك', 'وجبة خفيفة', 'بين الوجبات', 'جوع'],
+                response: '<strong>🍿 وجبات خفيفة صحية:</strong>\n\n<strong>✓ مسموحة:</strong>\n• حفنة مكسرات (10 حبات)\n• جزر أو خيار بدون حد\n• زبادي قليل الدسم\n• بيضة مسلوقة\n• قطعة جبن قليل الدسم\n\n<strong>❌ ممنوعة:</strong>\n• شيبس\n• بسكويت\n• شوكولاتة\n• كيك\n• عصائر\n\n<strong>💡 نصيحة:</strong> احتفظ بمكسرات في حقيبتك دائماً.'
+            },
+
+            // Juices (عصائر)
+            juices: {
+                keywords: ['عصير', 'عصائر', 'مشروب', 'كوكتيل'],
+                response: '<span class="badge avoid">❌ ممنوع تماماً</span>\n\n<strong>العصائر:</strong>\n• <strong>جميع العصائر ممنوعة</strong> (حتى الطبيعية!) ❌\n• ترفع السكر بسرعة شديدة جداً\n• تحتوي على سكر مركز بدون ألياف\n• كوب عصير برتقال = 5 برتقالات!\n\n<strong>✓ البديل الصحي:</strong>\n• ماء عادي (8 أكواب يومياً)\n• شاي أخضر بدون سكر\n• قهوة عربية\n• ماء بالليمون\n• ماء منعش بالنعناع\n\n<strong>⚠️ تذكر:</strong> الفاكهة الكاملة أفضل من العصير دائماً!'
+            },
+
+            // Vegetables (خضروات)
+            vegetables: {
+                keywords: ['خضار', 'خضروات', 'سلطة', 'خس', 'طماطم', 'خيار', 'بروكلي', 'فلفل'],
+                response: '<span class="badge allowed">✅ مسموح بلا حدود</span>\n\n<strong>الخضروات:</strong>\n• <strong>كُل كل ما تريد!</strong> 🥗\n• قليلة الكربوهيدرات\n• غنية بالألياف\n• تشعرك بالشبع\n• تحسن السكر\n\n<strong>الأفضل:</strong>\n• خضار ورقية (خس، سبانخ، جرجير)\n• طماطم، خيار، فلفل\n• بروكلي، قرنبيط، كوسا\n• باذنجان، فاصوليا خضراء\n\n<strong>💡 الهدف:</strong> نصف كل وجبة يجب أن يكون خضار!'
+            },
+
+            // Protein (بروتين)
+            protein: {
+                keywords: ['بروتين', 'لحم', 'دجاج', 'سمك', 'بيض', 'تونة'],
+                response: '<span class="badge allowed">✅ ضروري جداً</span>\n\n<strong>البروتين الصحي:</strong>\n\n<strong>✓ الأفضل:</strong>\n• سمك (سلمون، تونة، سردين)\n• صدر دجاج مشوي\n• بيض (2 يومياً)\n• لحم قليل الدهن\n\n<strong>⚠️ محدود:</strong>\n• اللحوم الحمراء (مرة أسبوعياً)\n• الكبد والقوانص\n\n<strong>❌ تجنب:</strong>\n• اللحوم المصنعة (نقانق، مرتديلا)\n• الدجاج المقلي\n• السمك المقلي\n\n<strong>💡 الكمية:</strong> قطعة بحجم كف اليد في كل وجبة.'
+            },
+
+            // Carb counting (حساب كربوهيدرات)
+            carbCounting: {
+                keywords: ['كربوهيدرات', 'حساب', 'نشويات', 'carb'],
+                response: '<strong>📐 حساب الكربوهيدرات:</strong>\n\n<strong>القاعدة الأساسية:</strong>\n• كل حصة = 15 جرام كربوهيدرات\n\n<strong>أمثلة الحصة الواحدة:</strong>\n• ⅓ كوب أرز مطبوخ\n• شريحة خبز واحدة\n• ½ كوب معكرونة\n• تفاحة صغيرة\n• 3 حبات تمر\n\n<strong>الاحتياج اليومي:</strong>\n• <strong>النساء:</strong> 3-4 حصص لكل وجبة\n• <strong>الرجال:</strong> 4-5 حصص لكل وجبة\n\n<strong>💡 نصيحة:</strong> وزّع الكربوهيدرات على 3 وجبات + 2 سناك خفيف.'
+            },
+
+            // Healthy plate (طبق صحي)
+            healthyPlate: {
+                keywords: ['طبق صحي', 'طريقة الطبق', 'تقسيم الطبق'],
+                response: '<strong>🍽️ طريقة الطبق الصحي:</strong>\n\n<strong>قسّم طبقك إلى 3 أقسام:</strong>\n\n<strong>1️⃣ نصف الطبق (50%):</strong>\n• خضروات غير نشوية\n• سلطة، بروكلي، قرنبيط، فلفل\n\n<strong>2️⃣ ربع الطبق (25%):</strong>\n• بروتين صحي\n• دجاج، سمك، بيض، لحم قليل الدهن\n\n<strong>3️⃣ ربع الطبق (25%):</strong>\n• كربوهيدرات معقدة\n• أرز بني، خبز أسمر، بطاطس مسلوقة\n\n<strong>💡 فائدة:</strong> هذه الطريقة تضمن تحكم أفضل بالسكر وشبع أطول!'
+            },
+
+            // Water (ماء)
+            water: {
+                keywords: ['ماء', 'شرب', 'سوائل', 'عطش'],
+                response: '<span class="badge allowed">✅ الأهم</span>\n\n<strong>الماء:</strong>\n• <strong>الهدف:</strong> 8-10 أكواب يومياً\n• يساعد في خفض السكر\n• يمنع الجفاف\n• يحسن وظائف الكلى\n\n<strong>💡 نصائح:</strong>\n• اشرب كوب ماء عند الاستيقاظ\n• كوب قبل كل وجبة\n• احمل قارورة ماء معك\n• أضف ليمون أو نعناع للطعم\n\n<strong>⚠️ تذكر:</strong> الماء هو الخيار الأول والأفضل دائماً!'
+            },
+
+            // Sweets (حلويات)
+            sweets: {
+                keywords: ['حلويات', 'حلى', 'كيك', 'شوكولاتة', 'بسكويت', 'دونات', 'آيس كريم', 'بوظة'],
+                response: '<span class="badge avoid">❌ ممنوعة</span>\n\n<strong>الحلويات والسكريات:</strong>\n• ممنوعة تماماً ❌\n• ترفع السكر بسرعة خطيرة\n• تسبب مضاعفات\n• تزيد الوزن\n\n<strong>❌ قائمة الممنوعات:</strong>\n• كيك، دونات، كرواسون\n• شوكولاتة، حلوى\n• آيس كريم، بوظة\n• بسكويت، معمول\n• كنافة، بسبوسة\n\n<strong>✓ بدائل صحية:</strong>\n• فواكه طازجة قليلة\n• زبادي قليل الدسم\n• مكسرات محمصة\n• شوكولاتة داكنة (85%) قطعة صغيرة\n\n<strong>⚠️ مهم:</strong> حتى الحلويات "الدايت" غير صحية!'
+            },
+
+            // Exercise (رياضة)
+            exercise: {
+                keywords: ['رياضة', 'تمارين', 'مشي', 'رياضي', 'جيم'],
+                response: '<strong>💪 الرياضة ومرضى السكري:</strong>\n\n<strong>الفوائد:</strong>\n• تخفض السكر بشكل طبيعي\n• تحسن حساسية الأنسولين\n• تنقص الوزن\n• تحسن المزاج\n\n<strong>✓ الأفضل:</strong>\n• <strong>المشي:</strong> 30 دقيقة يومياً\n• بعد الوجبات مباشرة (يخفض السكر)\n• السباحة، الدراجة\n• تمارين المقاومة (3 مرات أسبوعياً)\n\n<strong>⚠️ نصائح:</strong>\n• قس سكرك قبل وبعد\n• احمل تمر أو عصير (للطوارئ)\n• اشرب ماء كثير\n• ابدأ ببطء وزد تدريجياً\n\n<strong>💡 الهدف:</strong> 150 دقيقة أسبوعياً!'
+            },
+
+            // Glucose Hacks (حيل الجلوكوز)
+            glucoseHacks: {
+                keywords: ['حيل', 'نصائح', 'سلوكيات', 'تنظيم السكر', 'glucose hacks', 'tricks', 'tips', 'ضبط السكر', 'تحسين السكر', 'تخفيض السكر'],
+                response: '<span class="badge allowed">✅ سلوكيات لتخفيض السكر</span>\n\n<strong>🎯 تسع سلوكيات فعالة لضبط الجلوكوز:</strong>\n\n<strong>1️⃣ ترتيب الطعام الصحيح:</strong>\n• ابدأ بالألياف (سلطة)\n• ثم البروتين والدهون\n• أخيراً النشويات والسكريات\n💡 <em>هذا يبطئ امتصاص السكر</em>\n\n<strong>2️⃣ فطور مالح (غير حلو):</strong>\n• بيض + خضار ✓\n• جبن + خبز أسمر ✓\n• ❌ تجنب: المربى، العصير، الحبوب السكرية\n\n<strong>3️⃣ أضف طبق خضار لوجبة واحدة يومياً:</strong>\n• سلطة كبيرة قبل الغداء\n• تملأ المعدة وتقلل الجوع\n• تخفض ارتفاع السكر بعد الوجبة\n\n<strong>4️⃣ توقف عن حساب السعرات:</strong>\n• ركز على <strong>نوع الطعام</strong> بدلاً من الكمية\n• الجودة أهم من العدد\n\n<strong>5️⃣ حلى بعد الوجبة (وليس سناك حلو):</strong>\n• لو أردت حلى، كله بعد وجبة رئيسية\n• أفضل من أكله لوحده كسناك\n• الطعام في المعدة يبطئ امتصاص السكر\n\n<strong>6️⃣ تحرك بعد الأكل:</strong>\n• امشِ 10-15 دقيقة بعد الوجبة مباشرة\n• أهم وقت للحركة!\n• يخفض السكر فوراً\n\n<strong>7️⃣ سناك مالح (وليس حلو):</strong>\n• مكسرات ✓\n• جبن ✓\n• خضار ✓\n• ❌ تجنب: بسكويت، شوكولاتة، فواكه مجففة\n\n<strong>8️⃣ "ألبس" الكربوهيدرات:</strong>\n• لا تأكل الكربوهيدرات لوحدها\n• أضف دائماً: بروتين، دهن، أو ألياف\n• مثال: خبز + زبدة فول سوداني\n• مثال: أرز + دجاج + سلطة\n💡 <em>التركيبة تبطئ امتصاص السكر</em>\n\n<strong>9️⃣ خصص يوم راحة أسبوعي:</strong>\n• اختر يوم واحد في الأسبوع\n• تناول وجبة مفضلة بدون قيود صارمة\n• هذا يساعد على الالتزام طويل الأمد\n💡 <em>الاستدامة أهم من الكمال</em>\n\n<strong>📊 النتيجة المتوقعة:</strong>\n• تحسين Time in Range بنسبة 30-40%\n• تقليل الارتفاعات الحادة\n• طاقة أكثر استقراراً طوال اليوم\n• جوع أقل بين الوجبات\n\n<strong>💡 ابدأ بواحدة فقط:</strong>\nلا تطبق كل شيء مرة واحدة! اختر سلوك واحد هذا الأسبوع وأتقنه، ثم أضف التالي.'
+            },
+
+            // Emergency (طوارئ)
+            emergency: {
+                keywords: ['طوارئ', 'خطر', 'هبوط', 'ارتفاع', 'حاد', 'خطير'],
+                response: '<span class="badge avoid">⚠️ طوارئ</span>\n\n<strong>🚨 حالات الطوارئ:</strong>\n\n<strong>1️⃣ هبوط السكر (&lt;70):</strong>\n• تناول 15g كربوهيدرات سريعة فوراً:\n  - 3 حبات تمر\n  - ½ كوب عصير\n  - 3 ملاعق سكر\n• انتظر 15 دقيقة\n• قس السكر مرة أخرى\n• إذا لم يرتفع، كرر\n\n<strong>2️⃣ ارتفاع حاد (&gt;300):</strong>\n• اشرب ماء كثير\n• لا تأكل أي شيء\n• امشِ 10-15 دقيقة\n• اتصل بطبيبك\n\n<strong>🚑 اتصل بالطوارئ إذا:</strong>\n• فقدان وعي\n• تشوش ذهني شديد\n• قيء متكرر\n• صعوبة تنفس'
+            },
+
+            // Default response
+            default: {
+                response: 'عذراً، لم أفهم سؤالك تماماً. 🤔\n\nيمكنك أن تسألني عن:\n• أي نوع طعام (مثلاً: "هل الموز مسموح؟")\n• وجبات (فطور، غداء، عشاء)\n• حساب الكربوهيدرات\n• طريقة الطبق الصحي\n• الرياضة والتمارين\n\nأو اختر من الاقتراحات أدناه! 👇'
+            }
+        };
+
+        // Initialize chat
+        document.addEventListener('DOMContentLoaded', () => {
+            addBotMessage('مرحباً بك! 👋 أنا مساعد التغذية الذكي لمرضى السكري.\n\nاسألني عن أي طعام أو وجبة، وسأعطيك معلومات دقيقة ومفصلة! 😊');
+            
+            // Enter key support
+            document.getElementById('userInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+        });
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            // Add user message
+            addUserMessage(message);
+            input.value = '';
+            
+            // Show typing indicator
+            showTyping();
+            
+            // Process and respond
+            setTimeout(() => {
+                hideTyping();
+                const response = getResponse(message);
+                addBotMessage(response);
+            }, 1000 + Math.random() * 1000);
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('userInput').value = text;
+            sendMessage();
+        }
+
+        function getResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Check greetings
+            if (knowledgeBase.greetings.keywords.some(k => lowerMessage.includes(k))) {
+                return knowledgeBase.greetings.responses[Math.floor(Math.random() * knowledgeBase.greetings.responses.length)];
+            }
+            
+            // Check each category
+            for (const [key, value] of Object.entries(knowledgeBase)) {
+                if (key === 'greetings' || key === 'default') continue;
+                
+                if (value.keywords && value.keywords.some(k => lowerMessage.includes(k))) {
+                    return value.response;
+                }
+            }
+            
+            // Default response
+            return knowledgeBase.default.response;
+        }
+
+        function addUserMessage(text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    ${escapeHtml(text)}
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+                <div class="message-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            `;
+            messagesDiv.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function addBotMessage(text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    ${formatMessage(text)}
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+            messagesDiv.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function showTyping() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-indicator active">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            messagesDiv.appendChild(typingDiv);
+            scrollToBottom();
+        }
+
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function formatMessage(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>')
+                .replace(/•/g, '<br>•');
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function toggleSuggestions() {
+            const suggestionsDiv = document.getElementById('suggestions');
+            const toggleBtn = document.getElementById('toggleSuggestionsBtn');
+            const toggleText = document.getElementById('toggleSuggestionsText');
+            
+            suggestionsDiv.classList.toggle('hidden');
+            toggleBtn.classList.toggle('collapsed');
+            
+            if (suggestionsDiv.classList.contains('hidden')) {
+                toggleText.textContent = 'عرض المواضيع المقترحة';
+            } else {
+                toggleText.textContent = 'إخفاء المواضيع المقترحة';
+            }
+        }
+
+        function scrollToBottom() {
+            const messagesDiv = document.getElementById('chatMessages');
+            setTimeout(() => {
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 100);
+        }
+    </script>
+</body>
+</html>

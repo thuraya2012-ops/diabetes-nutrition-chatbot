@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" dir="rtl">
+  <!-- Healthy Breakfast Examples -->
+  <defs>
+    <style>
+      .meal-title { font-family: 'Cairo', Arial, sans-serif; font-weight: 700; font-size: 24px; }
+      .meal-text { font-family: 'Cairo', Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .meal-label { font-family: 'Cairo', Arial, sans-serif; font-size: 14px; font-weight: 600; }
+    </style>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="500" fill="#fffbeb"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" class="meal-title" fill="#ea580c">
+    🌅 وجبات فطور صحية لمرضى السكري
+  </text>
+  
+  <!-- Option 1 -->
+  <g transform="translate(50, 80)">
+    <rect width="220" height="180" fill="white" stroke="#10b981" stroke-width="3" rx="15"/>
+    <text x="110" y="30" text-anchor="middle" class="meal-label" fill="#10b981">✅ خيار 1</text>
+    
+    <text x="20" y="60" class="meal-text">🍳 بيضتان مسلوقتان</text>
+    <text x="20" y="85" class="meal-text">🥒 خضار (خيار، طماطم، خس)</text>
+    <text x="20" y="110" class="meal-text">🍞 شريحة خبز أسمر</text>
+    <text x="20" y="135" class="meal-text">🫒 5 حبات زيتون</text>
+    <text x="20" y="160" class="meal-text">☕ شاي/قهوة بدون سكر</text>
+  </g>
+  
+  <!-- Option 2 -->
+  <g transform="translate(290, 80)">
+    <rect width="220" height="180" fill="white" stroke="#10b981" stroke-width="3" rx="15"/>
+    <text x="110" y="30" text-anchor="middle" class="meal-label" fill="#10b981">✅ خيار 2</text>
+    
+    <text x="20" y="60" class="meal-text">🥣 ½ كوب شوفان</text>
+    <text x="20" y="85" class="meal-text">🥛 كوب حليب قليل الدسم</text>
+    <text x="20" y="110" class="meal-text">🍓 ½ كوب فراولة</text>
+    <text x="20" y="135" class="meal-text">🥜 ملعقة صغيرة مكسرات</text>
+    <text x="20" y="160" class="meal-text">☕ شاي أخضر</text>
+  </g>
+  
+  <!-- Option 3 -->
+  <g transform="translate(530, 80)">
+    <rect width="220" height="180" fill="white" stroke="#10b981" stroke-width="3" rx="15"/>
+    <text x="110" y="30" text-anchor="middle" class="meal-label" fill="#10b981">✅ خيار 3</text>
+    
+    <text x="20" y="60" class="meal-text">🧀 قطعة جبن قريش</text>
+    <text x="20" y="85" class="meal-text">🥗 سلطة خضراء</text>
+    <text x="20" y="110" class="meal-text">🫓 نصف خبز شعير</text>
+    <text x="20" y="135" class="meal-text">🫒 3 تمرات صغيرة</text>
+    <text x="20" y="160" class="meal-text">☕ قهوة عربية</text>
+  </g>
+  
+  <!-- Avoid section -->
+  <g transform="translate(50, 290)">
+    <rect width="700" height="180" fill="#fee2e2" stroke="#dc2626" stroke-width="3" rx="15"/>
+    <text x="350" y="30" text-anchor="middle" class="meal-label" fill="#dc2626" font-size="16">
+      ⛔ تجنب في الفطور
+    </text>
+    
+    <g transform="translate(50, 50)">
+      <text x="0" y="20" class="meal-text" fill="#991b1b">❌ العصائر (حتى الطبيعية)</text>
+      <text x="0" y="45" class="meal-text" fill="#991b1b">❌ المربى والعسل والدبس</text>
+      <text x="0" y="70" class="meal-text" fill="#991b1b">❌ الكرواسون والفطائر الحلوة</text>
+    </g>
+    
+    <g transform="translate(280, 50)">
+      <text x="0" y="20" class="meal-text" fill="#991b1b">❌ الحليب كامل الدسم</text>
+      <text x="0" y="45" class="meal-text" fill="#991b1b">❌ الخبز الأبيض والتوست</text>
+      <text x="0" y="70" class="meal-text" fill="#991b1b">❌ الحبوب السكرية</text>
+    </g>
+    
+    <g transform="translate(510, 50)">
+      <text x="0" y="20" class="meal-text" fill="#991b1b">❌ البطاطس المقلية</text>
+      <text x="0" y="45" class="meal-text" fill="#991b1b">❌ السكر في المشروبات</text>
+      <text x="0" y="70" class="meal-text" fill="#991b1b">❌ الوجبات السريعة</text>
+    </g>
+    
+    <text x="350" y="120" text-anchor="middle" class="meal-text" font-size="12" fill="#7f1d1d" font-weight="600">
+      💡 هذه الأطعمة ترفع السكر بسرعة وتسبب ارتفاع حاد بعد الفطور
+    </text>
+    <text x="350" y="145" text-anchor="middle" class="meal-text" font-size="12" fill="#10b981" font-weight="600">
+      ✓ الفطور الصحي يجب أن يحتوي على: بروتين + ألياف + كربوهيدرات معقدة
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" dir="rtl">
+  <!-- Carb Counting Visual Guide -->
+  <defs>
+    <style>
+      .carb-text { font-family: 'Cairo', Arial, sans-serif; font-weight: 600; }
+      .portion-text { font-family: 'Cairo', Arial, sans-serif; font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="500" height="600" fill="#f8fafc"/>
+  
+  <!-- Title -->
+  <text x="250" y="30" text-anchor="middle" class="carb-text" font-size="22" fill="#2563eb">
+    📐 حساب الكربوهيدرات
+  </text>
+  <text x="250" y="55" text-anchor="middle" class="portion-text" font-size="14" fill="#64748b">
+    كل حصة = 15 جرام كربوهيدرات
+  </text>
+  
+  <!-- Rice portion -->
+  <g transform="translate(50, 80)">
+    <circle cx="50" cy="50" r="45" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <text x="50" y="35" text-anchor="middle" class="carb-text" font-size="30">🍚</text>
+    <text x="50" y="65" text-anchor="middle" class="carb-text" font-size="12" fill="#1e293b">أرز مطبوخ</text>
+    <text x="50" y="115" text-anchor="middle" class="portion-text" font-weight="600">⅓ كوب = 15g</text>
+  </g>
+  
+  <!-- Bread portion -->
+  <g transform="translate(200, 80)">
+    <circle cx="50" cy="50" r="45" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <text x="50" y="35" text-anchor="middle" class="carb-text" font-size="30">🍞</text>
+    <text x="50" y="65" text-anchor="middle" class="carb-text" font-size="12" fill="#1e293b">خبز أسمر</text>
+    <text x="50" y="115" text-anchor="middle" class="portion-text" font-weight="600">شريحة واحدة = 15g</text>
+  </g>
+  
+  <!-- Fruit portion -->
+  <g transform="translate(350, 80)">
+    <circle cx="50" cy="50" r="45" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <text x="50" y="35" text-anchor="middle" class="carb-text" font-size="30">🍎</text>
+    <text x="50" y="65" text-anchor="middle" class="carb-text" font-size="12" fill="#1e293b">تفاحة</text>
+    <text x="50" y="115" text-anchor="middle" class="portion-text" font-weight="600">1 صغيرة = 15g</text>
+  </g>
+  
+  <!-- Milk portion -->
+  <g transform="translate(50, 220)">
+    <circle cx="50" cy="50" r="45" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+    <text x="50" y="35" text-anchor="middle" class="carb-text" font-size="30">🥛</text>
+    <text x="50" y="65" text-anchor="middle" class="carb-text" font-size="12" fill="#1e293b">حليب</text>
+    <text x="50" y="115" text-anchor="middle" class="portion-text" font-weight="600">1 كوب = 12g</text>
+  </g>
+  
+  <!-- Dates portion -->
+  <g transform="translate(200, 220)">
+    <circle cx="50" cy="50" r="45" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+    <text x="50" y="35" text-anchor="middle" class="carb-text" font-size="30">🫒</text>
+    <text x="50" y="65" text-anchor="middle" class="carb-text" font-size="12" fill="#1e293b">تمر</text>
+    <text x="50" y="115" text-anchor="middle" class="portion-text" font-weight="600">3 حبات = 15g</text>
+  </g>
+  
+  <!-- Pasta portion -->
+  <g transform="translate(350, 220)">
+    <circle cx="50" cy="50" r="45" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <text x="50" y="35" text-anchor="middle" class="carb-text" font-size="30">🍝</text>
+    <text x="50" y="65" text-anchor="middle" class="carb-text" font-size="12" fill="#1e293b">معكرونة</text>
+    <text x="50" y="115" text-anchor="middle" class="portion-text" font-weight="600">½ كوب = 15g</text>
+  </g>
+  
+  <!-- Daily recommendation box -->
+  <rect x="30" y="370" width="440" height="200" fill="white" stroke="#10b981" stroke-width="3" rx="15"/>
+  
+  <text x="250" y="400" text-anchor="middle" class="carb-text" font-size="18" fill="#10b981">
+    💡 التوصية اليومية
+  </text>
+  
+  <text x="250" y="435" text-anchor="middle" class="portion-text" font-size="14" font-weight="600">
+    النساء: 3-4 حصص كربوهيدرات لكل وجبة (45-60g)
+  </text>
+  <text x="250" y="460" text-anchor="middle" class="portion-text" font-size="14" font-weight="600">
+    الرجال: 4-5 حصص كربوهيدرات لكل وجبة (60-75g)
+  </text>
+  
+  <line x1="80" y1="480" x2="420" y2="480" stroke="#cbd5e1" stroke-width="1"/>
+  
+  <text x="250" y="505" text-anchor="middle" class="portion-text" font-size="13">
+    ⚠️ وزع الكربوهيدرات على 3 وجبات + 2-3 سناك
+  </text>
+  <text x="250" y="530" text-anchor="middle" class="portion-text" font-size="13">
+    📊 راقب سكرك بعد الأكل بـ 2 ساعة
+  </text>
+  <text x="250" y="555" text-anchor="middle" class="portion-text" font-size="13" fill="#10b981" font-weight="600">
+    ✓ الهدف: 120-180 ملغ/ديسيلتر بعد الوجبة
+  </text>
+</svg>

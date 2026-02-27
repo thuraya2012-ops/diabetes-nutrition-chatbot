@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم التغذية الشخصي - مرضى السكري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #10b981;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        .question {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question h2 {
+            color: #1e293b;
+            font-size: 22px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .question p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        .option-btn:hover {
+            background: #f1f5f9;
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateX(-5px);
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #475569;
+            font-size: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .result-card {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card h3 {
+            color: #10b981;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .result-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-card li {
+            padding: 8px 0;
+            padding-right: 25px;
+            position: relative;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .result-card li:before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .warning-card {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .warning-card h3 {
+            color: #ef4444;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading i {
+            font-size: 48px;
+            color: #2563eb;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: #f8fafc;
+            border-top: 2px solid #e2e8f0;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .footer strong {
+            color: #1e293b;
+        }
+
+        .footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 25px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .question h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='start.html'" title="العودة للصفحة الرئيسية">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <h1><i class="fas fa-clipboard-check"></i> تقييم التغذية الشخصي</h1>
+            <p>احصل على خطة غذائية مخصصة بناءً على حالتك</p>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="content" id="content">
+            <!-- Content will be loaded here by JavaScript -->
+        </div>
+        <div class="footer">
+            إعداد: <strong>فني التغذية ثريا الرواس</strong> | 
+            <a href="start.html"><i class="fas fa-home"></i> العودة للصفحة الرئيسية</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple data structure
+        const patientData = {
+            name: '',
+            diabetesType: '',
+            glucosePattern: [],
+            breakfast: '',
+            lunch: '',
+            dinner: '',
+            snacks: '',
+            beverages: [],
+            activity: '',
+            challenges: [],
+            willingness: ''
+        };
+
+        let currentStep = 0;
+
+        const questions = [
+            {
+                id: 'welcome',
+                type: 'info',
+                title: 'مرحباً بك! 👋',
+                content: 'سأطرح عليك بعض الأسئلة لفهم حالتك وتقديم توصيات غذائية مخصصة لك.\n\nسيستغرق هذا حوالي 5 دقائق.\n\nهل أنت مستعد للبدء؟',
+                options: ['نعم، ابدأ الآن', 'أخبرني المزيد أولاً']
+            },
+            {
+                id: 'info',
+                type: 'info',
+                title: 'ما الذي سنفعله؟ 📋',
+                content: 'سأسألك عن:\n\n• نوع السكري لديك\n• متى يرتفع سكرك\n• عاداتك الغذائية الحالية\n• مستوى نشاطك البدني\n• التحديات التي تواجهها\n\nثم سأعطيك خطة غذائية مخصصة بناءً على إجاباتك.',
+                options: ['رائع، ابدأ الآن']
+            },
+            {
+                id: 'diabetes-type',
+                type: 'choice',
+                title: 'ما نوع السكري لديك؟ 🩺',
+                content: 'اختر نوع السكري',
+                field: 'diabetesType',
+                options: [
+                    'النوع الأول (Type 1)',
+                    'النوع الثاني (Type 2)',
+                    'سكري الحمل',
+                    'لست متأكداً'
+                ]
+            },
+            {
+                id: 'glucose-pattern',
+                type: 'multiple',
+                title: 'متى يرتفع سكرك عادة؟ 📊',
+                content: 'يمكنك اختيار أكثر من خيار',
+                field: 'glucosePattern',
+                options: [
+                    '🌅 الصباح (6-9 صباحاً)',
+                    '☀️ بعد الفطور (9-12 ظهراً)',
+                    '🍽️ بعد الغداء (2-4 عصراً)',
+                    '🌙 المساء (7-10 مساءً)',
+                    '🌃 الليل (10 مساءً - 6 صباحاً)',
+                    '📈 طوال اليوم'
+                ]
+            },
+            {
+                id: 'breakfast',
+                type: 'input',
+                title: 'ماذا تأكل في الفطور؟ 🌅',
+                content: 'اكتب قائمة بأطعمتك المعتادة في الفطور',
+                field: 'breakfast',
+                placeholder: 'مثال: خبز، مربى، عصير برتقال، جبن...',
+                image: 'images/breakfast-options.svg'
+            },
+            {
+                id: 'lunch',
+                type: 'input',
+                title: 'ماذا تأكل في الغداء؟ ☀️',
+                content: 'اكتب قائمة بأطعمتك المعتادة في الغداء',
+                field: 'lunch',
+                placeholder: 'مثال: أرز، دجاج، سلطة...'
+            },
+            {
+                id: 'dinner',
+                type: 'input',
+                title: 'ماذا تأكل في العشاء؟ 🌙',
+                content: 'اكتب قائمة بأطعمتك المعتادة في العشاء',
+                field: 'dinner',
+                placeholder: 'مثال: خبز، تونة، خضار...'
+            },
+            {
+                id: 'snacks',
+                type: 'input',
+                title: 'الوجبات الخفيفة (سناك) 🍿',
+                content: 'ماذا تأكل بين الوجبات؟',
+                field: 'snacks',
+                placeholder: 'مثال: شيبس، مكسرات، فواكه... أو اكتب "لا شيء"'
+            },
+            {
+                id: 'beverages',
+                type: 'multiple',
+                title: 'ماذا تشرب عادة؟ 🥤',
+                content: 'اختر كل ما ينطبق',
+                field: 'beverages',
+                options: [
+                    'ماء',
+                    'قهوة/شاي (بدون سكر)',
+                    'قهوة/شاي (مع سكر)',
+                    'عصائر طبيعية',
+                    'عصائر معلبة',
+                    'مشروبات غازية عادية',
+                    'مشروبات غازية دايت',
+                    'حليب'
+                ]
+            },
+            {
+                id: 'activity',
+                type: 'choice',
+                title: 'ما مستوى نشاطك البدني؟ 🏃',
+                content: 'اختر المستوى الذي يصفك',
+                field: 'activity',
+                options: [
+                    'قليل جداً (لا أتحرك كثيراً)',
+                    'خفيف (مشي خفيف أحياناً)',
+                    'متوسط (رياضة 2-3 مرات أسبوعياً)',
+                    'عالي (رياضة يومياً)'
+                ]
+            },
+            {
+                id: 'challenges',
+                type: 'multiple',
+                title: 'ما التحديات التي تواجهها؟ ⚠️',
+                content: 'اختر كل ما ينطبق',
+                field: 'challenges',
+                options: [
+                    'صعوبة التحكم بالسكر صباحاً',
+                    'جوع شديد بين الوجبات',
+                    'صعوبة ترك الحلويات',
+                    'لا أعرف ماذا آكل',
+                    'الأكل في المطاعم كثيراً',
+                    'عدم وجود وقت للطبخ',
+                    'لا توجد تحديات كبيرة'
+                ]
+            },
+            {
+                id: 'willingness',
+                type: 'choice',
+                title: 'ما مدى استعدادك للتغيير؟ 💪',
+                content: 'اختر مستوى استعدادك',
+                field: 'willingness',
+                options: [
+                    'مستعد جداً - سأفعل أي شيء',
+                    'مستعد - لكن بخطوات تدريجية',
+                    'ربما - حسب سهولة التغيير',
+                    'غير متأكد'
+                ]
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            showQuestion(0);
+        });
+
+        function showQuestion(index) {
+            currentStep = index;
+            const question = questions[index];
+            const content = document.getElementById('content');
+            
+            // Update progress
+            const progress = ((index + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            let html = '<div class="question">';
+            
+            // Badge
+            if (index > 1) {
+                html += `<div class="info-badge">سؤال ${index - 1} من ${questions.length - 2}</div>`;
+            }
+
+            // Title
+            html += `<h2>${question.title}</h2>`;
+            
+            // Content
+            html += `<p>${question.content.replace(/\n/g, '<br>')}</p>`;
+
+            // Image
+            if (question.image) {
+                html += `<div class="image-container"><img src="${question.image}" alt="توضيح"></div>`;
+            }
+
+            // Input type
+            if (question.type === 'choice') {
+                html += '<div class="options">';
+                question.options.forEach((option, i) => {
+                    html += `<button class="option-btn" onclick="selectOption('${question.field}', '${option}')">${option}</button>`;
+                });
+                html += '</div>';
+            }
+            else if (question.type === 'multiple') {
+                html += '<div class="options">';
+                question.options.forEach((option, i) => {
+                    html += `<button class="option-btn" onclick="toggleOption('${question.field}', '${option}')" id="opt-${i}">${option}</button>`;
+                });
+                html += '</div>';
+                html += `<button class="btn-primary" onclick="nextQuestion()">التالي</button>`;
+            }
+            else if (question.type === 'input') {
+                html += `<div class="input-group">
+                    <textarea id="inputField" placeholder="${question.placeholder}"></textarea>
+                </div>`;
+                html += `<button class="btn-primary" onclick="saveInput('${question.field}')">التالي</button>`;
+            }
+            else if (question.type === 'info') {
+                html += '<div class="options">';
+                question.options.forEach(option => {
+                    html += `<button class="option-btn" onclick="nextQuestion()">${option}</button>`;
+                });
+                html += '</div>';
+            }
+
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function selectOption(field, value) {
+            if (field) {
+                patientData[field] = value;
+            }
+            nextQuestion();
+        }
+
+        function toggleOption(field, value) {
+            const index = questions[currentStep].options.indexOf(value);
+            const btn = document.getElementById('opt-' + index);
+            
+            if (!patientData[field]) {
+                patientData[field] = [];
+            }
+
+            const idx = patientData[field].indexOf(value);
+            if (idx > -1) {
+                patientData[field].splice(idx, 1);
+                btn.style.background = '#f8fafc';
+                btn.style.borderColor = '#e2e8f0';
+                btn.style.color = '#475569';
+            } else {
+                patientData[field].push(value);
+                btn.style.background = '#dbeafe';
+                btn.style.borderColor = '#2563eb';
+                btn.style.color = '#2563eb';
+            }
+        }
+
+        function saveInput(field) {
+            const value = document.getElementById('inputField').value.trim();
+            if (value) {
+                patientData[field] = value;
+                nextQuestion();
+            } else {
+                alert('الرجاء كتابة إجابتك');
+            }
+        }
+
+        function nextQuestion() {
+            if (currentStep < questions.length - 1) {
+                showQuestion(currentStep + 1);
+            } else {
+                generateResults();
+            }
+        }
+
+        function generateResults() {
+            const content = document.getElementById('content');
+            content.innerHTML = '<div class="loading"><i class="fas fa-spinner"></i><p style="margin-top: 20px; color: #64748b;">جاري تحليل بياناتك...</p></div>';
+
+            setTimeout(() => {
+                let html = '<div class="question">';
+                html += '<h2>🎉 نتائج تقييمك الشخصي</h2>';
+
+                // Analyze glucose patterns
+                if (patientData.glucosePattern && patientData.glucosePattern.length > 0) {
+                    patientData.glucosePattern.forEach(pattern => {
+                        if (pattern.includes('الصباح')) {
+                            html += `
+                                <div class="result-card">
+                                    <h3>🌅 ارتفاع السكر الصباحي</h3>
+                                    <p><strong>الأسباب المحتملة:</strong></p>
+                                    <ul>
+                                        <li>ظاهرة الفجر (ارتفاع هرموني طبيعي)</li>
+                                        <li>فطور غني بالكربوهيدرات السريعة</li>
+                                        <li>عدم تناول البروتين في الفطور</li>
+                                    </ul>
+                                    <p style="margin-top: 15px;"><strong>التوصيات:</strong></p>
+                                    <ul>
+                                        <li>ابدأ بكوب ماء + بيضتان مسلوقتان</li>
+                                        <li>تجنب العصائر والمربى</li>
+                                        <li>استخدم خبز القمح الكامل فقط</li>
+                                    </ul>
+                                </div>
+                            `;
+                        }
+
+                        if (pattern.includes('بعد الفطور')) {
+                            html += `
+                                <div class="result-card">
+                                    <h3>☀️ ارتفاع بعد الفطور</h3>
+                                    <p><strong>التوصيات الفورية:</strong></p>
+                                    <ul>
+                                        <li>قلل الكربوهيدرات في الفطور إلى 30-45g</li>
+                                        <li>أضف 20g بروتين (بيض، جبن، لبنة)</li>
+                                        <li>امشِ 10-15 دقيقة بعد الفطور</li>
+                                    </ul>
+                                </div>
+                            `;
+                        }
+
+                        if (pattern.includes('طوال اليوم')) {
+                            html += `
+                                <div class="warning-card">
+                                    <h3>⚠️ ارتفاع مستمر طوال اليوم</h3>
+                                    <p><strong>هذا يحتاج اهتمام فوري:</strong></p>
+                                    <ul>
+                                        <li>استشر طبيبك لتعديل الدواء</li>
+                                        <li>قلل الكربوهيدرات بشكل عام</li>
+                                        <li>مارس الرياضة 30 دقيقة يومياً</li>
+                                        <li>راقب سكرك قبل وبعد كل وجبة</li>
+                                    </ul>
+                                </div>
+                            `;
+                        }
+                    });
+                }
+
+                // Analyze breakfast
+                if (patientData.breakfast) {
+                    const breakfast = patientData.breakfast.toLowerCase();
+                    const problems = [];
+                    const solutions = [];
+
+                    if (breakfast.includes('عصير')) {
+                        problems.push('العصائر ترفع السكر بسرعة شديدة');
+                        solutions.push('استبدلها بالماء أو شاي بدون سكر');
+                    }
+                    if (breakfast.includes('مربى') || breakfast.includes('عسل')) {
+                        problems.push('السكريات المضافة ضارة جداً');
+                        solutions.push('استخدم جبن قليل الدسم أو لبنة');
+                    }
+                    if (breakfast.includes('خبز أبيض')) {
+                        problems.push('الخبز الأبيض يرفع السكر بسرعة');
+                        solutions.push('استبدله بخبز القمح الكامل 100%');
+                    }
+
+                    if (problems.length > 0) {
+                        html += `
+                            <div class="warning-card">
+                                <h3>⚠️ تحذيرات عن فطورك الحالي</h3>
+                                <ul>`;
+                        problems.forEach(p => {
+                            html += `<li style="color: #ef4444;">❌ ${p}</li>`;
+                        });
+                        html += `</ul>
+                                <p style="margin-top: 15px;"><strong>الحلول:</strong></p>
+                                <ul>`;
+                        solutions.forEach(s => {
+                            html += `<li style="color: #10b981;">✓ ${s}</li>`;
+                        });
+                        html += `</ul>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Beverage recommendations
+                if (patientData.beverages) {
+                    const bad = [];
+                    if (patientData.beverages.some(b => b.includes('مع سكر'))) {
+                        bad.push('السكر في المشروبات');
+                    }
+                    if (patientData.beverages.some(b => b.includes('عصائر'))) {
+                        bad.push('العصائر (حتى الطبيعية)');
+                    }
+                    if (patientData.beverages.some(b => b.includes('غازية عادية'))) {
+                        bad.push('المشروبات الغازية');
+                    }
+
+                    if (bad.length > 0) {
+                        html += `
+                            <div class="result-card">
+                                <h3>🥤 توصيات المشروبات</h3>
+                                <p><strong>تجنب تماماً:</strong></p>
+                                <ul>`;
+                        bad.forEach(b => {
+                            html += `<li>❌ ${b}</li>`;
+                        });
+                        html += `</ul>
+                                <p style="margin-top: 15px;"><strong>الأفضل لك:</strong></p>
+                                <ul>
+                                    <li>✓ ماء (8 أكواب يومياً)</li>
+                                    <li>✓ شاي أخضر بدون سكر</li>
+                                    <li>✓ قهوة عربية</li>
+                                    <li>✓ ماء بالليمون</li>
+                                </ul>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Activity recommendations
+                html += `
+                    <div class="result-card">
+                        <h3>💪 خطة العمل التدريجية</h3>
+                        <p><strong>الأسبوع الأول (البداية):</strong></p>
+                        <ul>
+                            <li>استبدل الخبز الأبيض بالأسمر</li>
+                            <li>امشِ 10 دقائق بعد الغداء</li>
+                            <li>اشرب 6 أكواب ماء يومياً</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>الأسبوع الثاني:</strong></p>
+                        <ul>
+                            <li>توقف عن العصائر تماماً</li>
+                            <li>أضف سلطة لكل وجبة</li>
+                            <li>زد المشي إلى 20 دقيقة</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>الأسبوع الثالث:</strong></p>
+                        <ul>
+                            <li>قلل الأرز إلى ⅓ كوب فقط</li>
+                            <li>أضف بروتين لكل وجبة</li>
+                            <li>مارس الرياضة 3 مرات أسبوعياً</li>
+                        </ul>
+                    </div>
+                `;
+
+                // Educational content
+                html += `
+                    <div class="result-card">
+                        <h3>📚 طريقة الطبق الصحي</h3>
+                        <div class="image-container">
+                            <img src="images/plate-method.svg" alt="طريقة الطبق" style="max-width: 400px;">
+                        </div>
+                        <p style="margin-top: 15px;"><strong>قسّم طبقك دائماً:</strong></p>
+                        <ul>
+                            <li>50% خضروات غير نشوية</li>
+                            <li>25% بروتين صحي (دجاج، سمك، بيض)</li>
+                            <li>25% كربوهيدرات معقدة (أرز بني، خبز أسمر)</li>
+                        </ul>
+                    </div>
+                `;
+
+                // Final message
+                html += `
+                    <div class="result-card" style="text-align: center;">
+                        <h3 style="font-size: 24px;">🎉 تهانينا على إكمال التقييم!</h3>
+                        <p>احفظ هذه النتائج وشاركها مع طبيبك</p>
+                        <button class="btn-primary" onclick="window.print()">
+                            <i class="fas fa-print"></i> اطبع النتائج
+                        </button>
+                        <button class="btn-secondary" onclick="location.reload()">
+                            <i class="fas fa-redo"></i> ابدأ من جديد
+                        </button>
+                    </div>
+                `;
+
+                html += '</div>';
+                content.innerHTML = html;
+
+                // Update progress to 100%
+                document.getElementById('progressFill').style.width = '100%';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
